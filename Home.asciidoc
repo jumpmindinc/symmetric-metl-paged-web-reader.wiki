@@ -1,7 +1,7 @@
 ===== Paged Web Reader
 [cols="<25%h,<75%"]
 |===========================================
-|Icon|image:images/icons/metl-paged-web-48x48-color.png[]
+|Icon|image:../images/icons/metl-paged-web-48x48-color.png[]
 |Use When|Use this component to break up requests for data into multiple smaller requests(pages). This is helpful when querying large data sets. Each smaller paged response is sent as a text message to downstream components increasing the speed of your flow while reducing memory requirements.
 |Description|The Paged Web Reader component extends the functionality of the built-in component Web[https://github.com/JumpMind/metl/wiki/web]. The components are configured the same way with the exception of two additional parameters on the Paged Web Reader, "Request XPath" and "Result XPath".
 
