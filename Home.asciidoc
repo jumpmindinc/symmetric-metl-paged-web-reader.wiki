@@ -1,0 +1,53 @@
+===== Paged Web Reader
+[cols="<25%h,<75%"]
+|===========================================
+|Icon|image:images/icons/metl-paged-web-48x48-color.png[]
+|Use When|Use this component to break up requests for data into multiple smaller requests(pages). This is helpful when querying large data sets. Each smaller paged response is sent as a text message to downstream components increasing the speed of your flow while reducing memory requirements.
+|Description|The Paged Web Reader component extends the functionality of the built-in component Web[https://github.com/JumpMind/metl/wiki/web]. The components are configured the same way with the exception of two additional parameters on the Paged Web Reader, "Request XPath" and "Result XPath".
+
+There are different ways to implement pagination via web service. The paged web reader is designed to work with services that accept a page size and an expression identifying the last record received. Once the request is sent, the response is parsed for the last record ID. The last record ID is then used in the subsequent request. Requests are repeated until the response expression ID cannot be found or is blank.
+
+The Result XPath (TODO: Add Links) expression is used to parse responses for the last record expression ID. If the value is not blank, a subsequent call is prepared by passing this value into the provided template using the Request XPath expression. This processes continues to repeat until the Result XPath expression returns no value. 
+
+Each response is sent as a new message to downstream components for processing. As a result, downstream components can begin processing the service request before the paged web reader has received all responses.
+
+|Inbound Message Type|Text Based Message
+|Output Message Type|Text Based Message
+|===========================================
+
+====== Parameters
+
+[options="header" cols="<25%,<75%"]
+|===========================================
+|Resource|A web (http url) resource where the service resides and can be called 
+|link:enabled[Enabled]|
+|link:run-when[Run When]|
+|Append to URL|Text that will be appended to to the Connection url forming the base url for the web service call
+|Body From|Either 'Message' or 'Provided'.  If Message the body of the web service request message will come from 
+the inbound message.  If 'Provided" the body of the web service request message will come from the Body Text parameter
+|Body Text|If the Body From parameter is 'Provided', this parameter is used to specify the body of the text message for the 
+web service request
+|Parameter replacement|
+|Request XPath|An XPath expression used to locate the last received record ID.
+|Response XPath|An XPath expression used to identify the template element to be populated with the last received record ID.
+|link:log-input[Log Input]|
+|link:log-output[Log Output]|
+|link:inbound-queue-capacity[Inbound Queue Capacity]|
+|link:Shared[Shared]|
+|===========================================
+
+====== Component Editor
+TODO
+
+====== Example 1. 
+TODO
+----
+<Persons>
+    <Person>
+        <Id></Id>
+        <FirstName></FirstName>
+        <LastName></LastName>
+        <Gender></Gender>
+    </Person>
+</Persons>
+----
