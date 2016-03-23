@@ -28,26 +28,48 @@ the inbound message.  If 'Provided" the body of the web service request message 
 |Body Text|If the Body From parameter is 'Provided', this parameter is used to specify the body of the text message for the 
 web service request
 |Parameter replacement|
-|Request XPath|An XPath expression used to locate the last received record ID.
-|Response XPath|An XPath expression used to identify the template element to be populated with the last received record ID.
+|Request XPath|An XPath expression used to identify the template element to be populated with the last received record ID.
+|Response XPath|An XPath expression used to locate the last received record ID.
 |link:log-input[Log Input]|
 |link:log-output[Log Output]|
 |link:inbound-queue-capacity[Inbound Queue Capacity]|
 |link:Shared[Shared]|
 |===========================================
 
-====== Component Editor
-TODO
 
 ====== Example 1. 
-TODO
+
+Request
 ----
-<Persons>
-    <Person>
-        <Id></Id>
-        <FirstName></FirstName>
-        <LastName></LastName>
-        <Gender></Gender>
-    </Person>
-</Persons>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:sec="http://schemas.xmlsoap.org/ws/2002/04/secext">
+   <soapenv:Body>
+      <urn:select_users>
+         <pagination>
+            <previousPageLastRecordPredicate></previousPageLastRecordPredicate>
+            <pageSize>100</pageSize>
+         </pagination>
+      </urn:select_users>
+   </soapenv:Body>
+</soapenv:Envelope>
+----
+
+Response
+----
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <soapenv:Body>
+      <ns1:select_usersResponse>
+         <data>
+            <directory>
+               <users>
+                  <login>jdoe</login>
+                  <firstName>john</firstName>
+                  <lastName>doe</lastName>
+               </users>
+               ...
+            </directory>
+         </data>
+         <lastRecordPredicate>./login='jdoe'</lastRecordPredicate>
+      </ns1:select_usersResponse>
+   </soapenv:Body>
+</soapenv:Envelope>
 ----
