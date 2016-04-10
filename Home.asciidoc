@@ -37,7 +37,7 @@ web service request
 |===========================================
 
 
-====== Example 1. 
+====== Example 1.
 
 Request
 ----
@@ -73,3 +73,26 @@ Response
    </soapenv:Body>
 </soapenv:Envelope>
 ----
+
+Settings
+----
+Request XPath: //previousPageLastRecordPredicate 
+Result XPath:  //lastRecordPredicate
+----
+
+Component Operation
+
+. The Paged Web Component receives a control message and sends the initial request.
+.. In this example, the initial request is provided as a parameter on the Paged Web Reader component.
+.. The request element <pageSize> specifies the response should include 100 records.
+.. The request element <previousPageLastRecordPredicate> is blank so the results will return the first page.
+
+. The XML response from the remote server is returned after receiving our request.
+.. The response is forwarded as text to the next downstream component. This allows the downstream component to begin processing before this component has received all pages.
+.. The response XML is parsed using the Result XPath expression "//lastRecordPredicate". The value "./login='jdoe'" is found.
+.. The XML request is resent whenever the Result XPath expression returns a value. The Request XPath expression is used to find the element to replace in the Request XML with the result found using the Result XPath expression.
+.. The result is then sent to the remote server. This time the element <previousPageLastRecordPredicate> is populated with  the //lastRecordPredicate value, "./login='jdoe'".
+
+. Steps 1 and 2 repeat until the Request XPath expression result is not found or empty.
+
+
